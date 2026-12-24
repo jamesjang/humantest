@@ -24,3 +24,26 @@ export async function saveScore(uid,r){
  const {error}=await cloud.from('humantest_scores').insert({user_id:uid,attempt_id:r.attempt,played_at:new Date(r.date).toISOString(),snapshot:encodeResult(s)});
  if(error&&error.code!=='23505')throw error;
 }
+
+// Use the same primary keys on every retry, including after an interrupted response.
+export async function importScores(uid,rows,client=cloud){
+ const payload=rows.map(r=>({
+  user_id:uid,attempt_id:r.attempt,played_at:new Date(r.date).toISOString(),
+  snapshot:encodeResult(makeResultSnapshot(r.id,r))
+ }));
+ const {error}=await client.from('humantest_scores').upsert(payload,{
+  onConflict:'user_id,attempt_id',ignoreDuplicates:true
+ });
+ if(error)throw error;
+ for(let i=0;i<payload.length;i+=50){
+  const batch=payload.slice(i,i+50);
+  const result=await client.from('humantest_scores').select('attempt_id,played_at,snapshot')
+   .eq('user_id',uid).in('attempt_id',batch.map(r=>r.attempt_id));
+  if(result.error)throw result.error;
+  for(const row of batch){
+   const saved=result.data.find(x=>x.attempt_id===row.attempt_id);
+   if(!saved||saved.snapshot!==row.snapshot||Date.parse(saved.played_at)!==Date.parse(row.played_at))
+    throw Error('Unconfirmed import');
+  }
+ }
+}
