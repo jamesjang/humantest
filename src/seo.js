@@ -1,5 +1,5 @@
 export const pages={
- home:{path:'/',title:'Free Human Benchmark Tests – Hearing, Vision & Memory | HumanTest',description:'Test your reaction time, color discrimination, hearing frequency, memory, time perception and peripheral attention with six free interactive challenges.'},
+ home:{path:'/',title:'Free Reaction Time, Memory, Hearing & Vision Tests | HumanTest',description:'Try six free tests of reaction time, memory, hearing, color vision, peripheral vision and time perception. Get instant scores and share your Human Profile.'},
  color:{path:'/color-vision-test/',title:'Color Vision Test – 15-Level Color Hue Challenge | HumanTest',description:'Find the different shade in 15 increasingly difficult color grids. Get your score, learn about color discrimination and understand the limits of the game.',measure:'Correct answers out of 15. Each round presents one different hue among otherwise matching tiles. The 0–100 score is the proportion of correct answers, not a color blindness diagnosis.'},
  hearing:{path:'/hearing-age-test/',title:'Hearing Age Test – High Frequency Hearing Challenge | HumanTest',description:'Explore the highest consecutive frequency you can hear from 1,000 to 20,000 Hz. Try either ear with headphones at a comfortable fixed volume.',measure:'The result reports the highest consecutive frequency you marked as audible. Higher pitch is not higher volume. The game cannot calculate a validated hearing age.'},
  reaction:{path:'/reaction-time-test/',title:'Reaction Time Test – Measure Your Reflexes in Milliseconds | HumanTest',description:'Tap when the signal turns green. Measure your median visual reaction time across five valid attempts and learn what can affect your speed.',measure:'Five valid reaction times are collected. Your result is the median in milliseconds; false starts are retried. The game score is 100 − (median milliseconds − 150)/5, clamped to 0–100.'},
@@ -15,4 +15,22 @@ export const pages={
 export const routePath=id=>pages[id]?.path||'/';
 export const routeForPath=path=>Object.keys(pages).find(id=>pages[id].path.replace(/\/$/,'')===path.replace(/\/$/,''))||'home';
 export function updateMetadata(route){const p=pages[route]||pages.home;document.title=p.title;const origin=document.querySelector('meta[name="site-origin"]')?.content||location.origin;const url=new URL(p.path,origin).href;for(const [selector,value,attr] of [['meta[name="description"]',p.description,'content'],['link[rel="canonical"]',url,'href'],['meta[name="robots"]',(p.noindex||document.querySelector('meta[name="site-indexing"]')?.content==='disabled')?'noindex,follow':'index,follow','content'],['meta[property="og:title"]',p.title,'content'],['meta[property="og:description"]',p.description,'content'],['meta[property="og:url"]',url,'content']])document.querySelector(selector)?.setAttribute(attr,value);const json=document.getElementById('site-structured-data');if(json)json.textContent=JSON.stringify(structuredData(route,origin));}
-export function structuredData(route,origin){const p=pages[route]||pages.home;const url=new URL(p.path,origin).href;return {'@context':'https://schema.org','@type':route==='home'?'WebSite':'WebPage',name:route==='home'?'HumanTest':p.title,url,description:p.description,inLanguage:'en',...(route==='home'?{}:{isPartOf:{'@type':'WebSite',name:'HumanTest',url:origin+'/'}})};}
+export function structuredData(route,origin){
+ const p=pages[route]||pages.home;
+ const url=new URL(p.path,origin).href;
+ const site={'@type':'WebSite',name:'HumanTest',url:origin+'/'};
+ const tests=Object.values(pages).filter(page=>page.measure);
+ const data={'@context':'https://schema.org','@type':'WebPage',name:p.title,url,description:p.description,inLanguage:'en',isPartOf:site};
+ if(route==='home'){
+  delete data.isPartOf;
+  Object.assign(data,site,{hasPart:tests.map(test=>({
+   '@type':'WebPage',name:test.title.split(' – ')[0],url:new URL(test.path,origin).href
+  }))});
+ }else if(p.measure){
+  data.breadcrumb={'@type':'BreadcrumbList',itemListElement:[
+   {'@type':'ListItem',position:1,name:site.name,item:site.url},
+   {'@type':'ListItem',position:2,name:p.title.split(' – ')[0],item:url}
+  ]};
+ }
+ return data;
+}

@@ -64,7 +64,7 @@ The environment used to prepare this source could not reach the npm registry. Th
 
 The production build runs Vite and then React server rendering to write static HTML for each clean URL. Each test includes its visible instructions, scoring method, science, limitations, references and related links in the HTML before JavaScript runs. React takes over on load. Personal dashboard is noindex and excluded from sitemap. Legacy hash links are converted to clean paths on load.
 
-`SITE_URL` defaults to the proposed, unverified `https://humantest.io`. Set it to the actual registered canonical HTTPS origin before building. On Vercel add SITE_URL as a production environment variable, use build command `npm run build`, output directory `dist` and Vite framework preset. Do NOT add a catch-all SPA rewrite: each route has its own index.html and unknown URLs should return 404. Verify trailing slash handling and canonical redirects at the host. Submit /sitemap.xml via Google Search Console only after domain verification. Disable indexing of preview deployments using host protection or X-Robots-Tag: noindex.
+Production builds on Vercel use https://www.humantest.io by default. SITE_URL overrides this origin. Preview and development builds exclude all pages from indexing. Local builds require explicit SITE_URL for indexing. NOINDEX=1 disables indexing everywhere. For Search Console HTML tag verification, set GOOGLE_SITE_VERIFICATION to the content token in production and redeploy. Submit https://www.humantest.io/sitemap.xml after verification.
 
 Before launch verify npm install/build, all direct URLs and browser back/forward, page source with JS disabled, canonical host and redirects, sitemap/robots, actual iPhone audio and storage, Lighthouse mobile performance, and Search Console URL Inspection. No domain purchased or hosting configured by this package. Source references and health-related claims should be reviewed before release. No fabricated percentiles or medical claims. Existing browser storage is origin-specific and will not transfer to a new domain.
 
@@ -74,7 +74,7 @@ After completing six current tests, visit /human-profile/ via the dashboard or n
 
 ## Vercel deployment
 
-Import a Git repository containing this source project into Vercel (Vite preset, npm ci, npm run build, dist). vercel.json sets these fields and trailingSlash:true; do not add a catch-all rewrite. Or extract the source project on a computer with Node and run npx vercel from its root. No backend or API key is necessary. Vercel test deployments are noindex until SITE_URL is configured explicitly for production. When you have connected an owned canonical HTTPS domain in Vercel, set SITE_URL to that origin in production environment variables and redeploy. Preview deployments remain noindex and do not publish sitemap entries. Vercel system environment variables supply the trial origin when exposed. The compiled static test package is intentionally noindex and must be rebuilt from source before a public SEO launch. The Hero/profile sharing uses the live browser origin.
+Import a Git repository containing this source project into Vercel (Vite preset, npm ci, npm run build, dist). vercel.json sets these fields and trailingSlash:true; do not add a catch-all rewrite.
 
 The Pressable adapter is not included in this Vercel release.
 

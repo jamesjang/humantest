@@ -4,15 +4,19 @@ import React from 'react';
 import {renderToString} from 'react-dom/server';
 import {App} from '../src/App.js';
 import {pages,structuredData} from '../src/seo.js';
-const vercelHost=process.env.VERCEL_PROJECT_PRODUCTION_URL||process.env.VERCEL_URL;
-const origin=(process.env.SITE_URL||(vercelHost?'https://'+vercelHost:'https://humantest.io')).replace(/\/$/,'');
-const testMode=process.env.NOINDEX==='1'||!process.env.SITE_URL||(process.env.VERCEL_ENV&&process.env.VERCEL_ENV!=='production');
+const origin=(process.env.SITE_URL||'https://www.humantest.io').replace(/\/$/,'');
+const testMode=process.env.NOINDEX==='1'||(process.env.VERCEL_ENV
+ ? process.env.VERCEL_ENV!=='production'
+ : !process.env.SITE_URL);
+const verification=process.env.GOOGLE_SITE_VERIFICATION?.trim();
 if(!/^https:\/\/[^/]+$/.test(origin))throw new Error('SITE_URL must be a HTTPS origin');
 const template=await readFile('dist/index.html','utf8');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 for(const [route,p] of Object.entries(pages)){
  const url=new URL(p.path,origin).href;
- const meta=`<title>${esc(p.title)}</title><meta name="description" content="${esc(p.description)}"><meta name="robots" content="${(testMode||p.noindex)?'noindex,follow':'index,follow'}"><link rel="canonical" href="${esc(url)}"><meta name="site-origin" content="${esc(origin)}"><meta name="site-indexing" content="${testMode?'disabled':'enabled'}"><meta property="og:type" content="website"><meta property="og:site_name" content="HumanTest"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:url" content="${esc(url)}"><meta name="twitter:card" content="summary"><script type="application/ld+json" id="site-structured-data">${JSON.stringify(structuredData(route,origin)).replaceAll('<','\\u003c')}</script>`;
+ const verifyTag=route==='home'&&!testMode&&verification
+  ? `<meta name="google-site-verification" content="${esc(verification)}">` : '';
+ const meta=`${verifyTag}<title>${esc(p.title)}</title><meta name="description" content="${esc(p.description)}"><meta name="robots" content="${(testMode||p.noindex)?'noindex,follow':'index,follow'}"><link rel="canonical" href="${esc(url)}"><meta name="site-origin" content="${esc(origin)}"><meta name="site-indexing" content="${testMode?'disabled':'enabled'}"><meta property="og:type" content="website"><meta property="og:site_name" content="HumanTest"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:url" content="${esc(url)}"><meta name="twitter:card" content="summary"><script type="application/ld+json" id="site-structured-data">${JSON.stringify(structuredData(route,origin)).replaceAll('<','\\u003c')}</script>`;
  const markup=renderToString(React.createElement(App,{initialRoute:route}));
  const html=template.replace(/<title>.*?<\/title>/s,()=>meta).replace('<div id="root"></div>',()=>`<div id="root">${markup}</div>`);
  if(!html.includes(markup)||!html.includes(meta))throw Error('Template replacement failed for '+route);
