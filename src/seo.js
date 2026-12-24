@@ -9,6 +9,7 @@ export const pages={
  about:{path:'/about/',title:'About HumanTest – Test Methods, Scoring and Privacy',description:'Learn how HumanTest calculates scores, what the six games measure, their limitations and how local result storage works.'},
  profile:{path:'/human-profile/',title:'Human Profile | HumanTest',description:'Unlock a six-test recreational scorecard and share your profile.',noindex:true},
  sharedResult:{path:'/shared-result/',title:'Shared Test Result | HumanTest',description:'View a player’s shared HumanTest game score and challenge yourself.',noindex:true},
+ leaderboard:{path:'/leaderboard/',title:'Leaderboard | HumanTest',description:'Compare best scores for six HumanTest challenges.',noindex:true},
  dashboard:{path:'/dashboard/',title:'Your Performance Dashboard | HumanTest',description:'Review your local HumanTest scores, personal bests and recent attempts.',noindex:true}
 };
 export const routePath=id=>pages[id]?.path||'/';

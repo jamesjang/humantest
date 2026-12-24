@@ -1,7 +1,7 @@
 import {createClient} from '@supabase/supabase-js';
 import {encodeResult,decodeResult,makeResultSnapshot} from './result-model.js';
 // Public browser configuration scoped to the deployed app. Access is enforced by RLS.
-const production=typeof window!=='undefined' && window.location.origin==='https://humantest-steel.vercel.app';
+const production=typeof window!=='undefined' && ['https://humantest-steel.vercel.app','https://www.humantest.io','https://humantest.io'].includes(window.location.origin);
 const url=import.meta.env?.VITE_SUPABASE_URL || (production?'https://hzficnpucqxotynidzqc.supabase.co':'');
 const key=import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY || (production?'sb_publishable_WOTKR9dWBhinuK47nkmvvw_62b3Je2A':'');
 export let cloud=null;
