@@ -49,3 +49,23 @@ export function Leaderboard({uid,tests,login,go}){
     h('button',{className:member?'btn secondary':'btn',disabled:busy},busy?'Saving…':member?'Leave leaderboard':'Join leaderboard'))),
   h('button',{className:'btn secondary',onClick:()=>go(test?.id||'home')},test?'Play '+test.name:'Explore tests'));
 }
+
+export function HomeRanks({go}){
+ const [leaders,set]=useState(null);
+ useEffect(()=>{
+  if(!cloud)return;
+  let active=true;
+  (async()=>{
+   const {data,error}=await cloud.rpc('ht_leaderboard',{board:'overall'});
+   if(active)set(error?false:data.entries.slice(0,3));
+  })().catch(()=>{if(active)set(false);});
+  return ()=>{active=false;};
+ },[]);
+ return h('aside',{className:'home-ranks'},
+  h('h2',null,'Leaderboard'),h('span',null,'Overall · All six tests'),
+  !cloud||leaders===false?h('p',null,'Rankings are temporarily unavailable.'):
+  !leaders?h('p',null,'Loading rankings…'):
+  leaders.length?h('ol',null,...leaders.map(x=>h('li',{key:x.nickname},h('b',null,'#'+x.place),h('strong',null,x.nickname),h('span',null,x.score,h('small',null,' / 100'))))):
+  h('div',{className:'first-place'},h('strong',null,'Claim the first spot'),h('p',null,'Complete all six tests and join with a nickname to appear here.')),
+  h('a',{href:'/leaderboard/',onClick:e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();go('leaderboard');}},'View full leaderboard →'));
+}
