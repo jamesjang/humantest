@@ -6,12 +6,12 @@ const MINT='#82d9ba',INK='#edf2fb',MUTED='#a2b0c5',LINE='#34445a';
 function chartPoints(values,cx,cy,r){return values.map((v,i)=>axisPoint(i,v,cx,cy,r).join(',')).join(' ');}
 export function Radar({profile}){
  const cx=180,cy=150,r=93;
- return h('svg',{className:'profile-radar',viewBox:'0 0 360 300',role:'img','aria-label':'Six game scores: '+profile.rows.map(x=>x.label+' '+x.score).join(', ')},
+ return h('svg',{className:'profile-radar',viewBox:'0 0 360 300',role:'img','aria-label':'Six game scores: '+profile.rows.map(x=>x.label+' '+(x.score??'untested')).join(', ')},
  ...[25,50,75,100].map(v=>h('polygon',{key:v,points:chartPoints(Array(6).fill(v),cx,cy,r),fill:'none',stroke:LINE,strokeWidth:1})),
- ...profile.rows.map((x,i)=>{const [px,py]=axisPoint(i,100,cx,cy,r);return h('line',{key:x.id,x1:cx,y1:cy,x2:px,y2:py,stroke:LINE});}),
- h('polygon',{points:chartPoints(profile.scores,cx,cy,r),fill:MINT,fillOpacity:.20,stroke:MINT,strokeWidth:2.5,strokeLinejoin:'round'}),
- ...profile.rows.map((x,i)=>{const [px,py]=axisPoint(i,x.score,cx,cy,r);return h('circle',{key:x.id,cx:px,cy:py,r:3.6,fill:x.color,stroke:'#101725',strokeWidth:1});}),
- ...profile.rows.map((x,i)=>{const [px,py]=axisPoint(i,100,cx,cy,124);return h('text',{key:x.id,x:px,y:py,textAnchor:'middle',fill:INK,fontSize:11,fontWeight:600},h('tspan',{x:px,dy:-2},x.short),h('tspan',{x:px,dy:15,fill:x.color,fontSize:12},String(x.score)));}));
+ ...profile.rows.map((x,i)=>{const [px,py]=axisPoint(i,100,cx,cy,r);return h('line',{key:x.id,x1:cx,y1:cy,x2:px,y2:py,stroke:profile.partial&&x.score!=null?x.color:LINE,strokeWidth:profile.partial&&x.score!=null?4:1,strokeDasharray:x.score==null?'4 5':profile.partial?(r*x.score/100)+' 200':undefined});}),
+ !profile.partial&&h('polygon',{points:chartPoints(profile.scores,cx,cy,r),fill:MINT,fillOpacity:.20,stroke:MINT,strokeWidth:2.5,strokeLinejoin:'round'}),
+ ...profile.rows.map((x,i)=>{if(x.score==null)return null;const [px,py]=axisPoint(i,x.score,cx,cy,r);return h('circle',{key:x.id,cx:px,cy:py,r:3.6,fill:x.color,stroke:'#101725',strokeWidth:1});}),
+ ...profile.rows.map((x,i)=>{const [px,py]=axisPoint(i,100,cx,cy,124);return h('text',{key:x.id,x:px,y:py,textAnchor:'middle',fill:INK,fontSize:11,fontWeight:600},h('tspan',{x:px,dy:-2},x.short),h('tspan',{x:px,dy:15,fill:x.color,fontSize:12},String(x.score??'—')));}));
 }
 function roundBox(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
 export function renderProfileCanvas(profile,format='portrait',site='HumanTest'){
@@ -55,7 +55,27 @@ class Sharing extends React.Component{
 export function ProfilePage({bests,onGo,sharedToken}){
  const shared=sharedToken?decodeProfile(sharedToken):null,p=shared||profileFromBests(bests),completed=bests.filter(Boolean).length;
  if(sharedToken&&!shared)return h('section',{className:'page-heading'},h('h1',null,'Profile link unavailable'),h('p',null,'This link is invalid or uses an unsupported scoring version.'),h('button',{className:'btn',onClick:()=>onGo('home')},'Explore tests'));
- if(!p)return h('section',{className:'profile-page'},h('div',{className:'page-heading'},h('h1',null,'Your Human Profile'),h('p',null,'Complete all six tests to unlock your personal scorecard.')),h('div',{className:'profile-locked'},h('strong',null,completed+'/6 completed'),h('div',{className:'progress'},h('div',{style:{width:(completed/6*100)+'%'}})),...ABILITIES.map((a,i)=>h('a',{key:a.id,href:routePath(a.id),className:'profile-unlock-row',onClick:e=>{e.preventDefault();onGo(a.id);}},h('span',null,a.label),h('strong',null,bests[i]?bests[i].score+'/100':'Start →')))));
+ if(!p){
+  const rows=ABILITIES.map((a,i)=>({...a,score:bests[i]?.score??null,display:bests[i]?.display}));
+  const finished=rows.filter(x=>x.score!=null),next=rows.find(x=>x.score==null);
+  const best=Math.max(...finished.map(x=>x.score)),leaders=finished.filter(x=>x.score===best);
+  return h('section',{className:'profile-page'},
+   h('div',{className:'page-heading'},h('h1',null,'Your Human Profile'),h('p',null,completed?'Your personal bests so far. Each new test fills in another part of the chart.':'Start with any test to see your first score on the chart.')),
+   h('div',{className:'profile-layout'},
+    h('section',{className:'profile-hero'},
+     h('span',{className:'eyebrow'},completed?'BEST GAME SCORE SO FAR':'TESTS COMPLETED'),
+     h('div',{className:'profile-overall'},completed?best:0,h('small',null,completed?'/100':'/6')),
+     h('h2',null,completed?leaders.map(x=>x.short).join(' · '):'Ready to start?'),
+     h(Radar,{profile:{rows,partial:true}}),
+     h('p',{className:'notice'},'Dashes mark untested abilities. Complete all six to reveal your title, overall score and shareable profile.')),
+    h('div',{className:'profile-locked'},
+     h('strong',null,completed+'/6 completed'),
+     h('div',{className:'progress'},h('div',{style:{width:(completed/6*100)+'%'}})),
+     h('button',{className:'btn',onClick:()=>onGo(next.id)},(completed?'Next up · ':'Start · ')+next.label+' →'),
+     ...rows.map(a=>h('a',{key:a.id,href:routePath(a.id),className:'profile-unlock-row',onClick:e=>{e.preventDefault();onGo(a.id);}},
+      h('span',null,a.label,a.display&&h('small',{style:{display:'block',color:MUTED}},a.display)),
+      h('strong',{style:{color:a.score==null?MUTED:a.color}},a.score==null?'Start →':a.score+'/100'))))));
+ }
  const top=p.top.map(a=>a.label).join(', '),bottom=p.bottom.map(a=>a.label).join(', ');
  return h('section',{className:'profile-page'},h('div',{className:'page-heading'},h('h1',null,shared?'Shared Human Profile':'Your Human Profile'),h('p',null,shared?(sharedToken.startsWith('v1.')?'Older profile recalculated using the six current tests.':'A score snapshot shared by a HumanTest player.'):'Based on your six saved personal bests.')),h('div',{className:'profile-layout'},h('div',{className:'profile-main'},h('section',{className:'profile-hero'},h('div',{className:'eyebrow'},'OVERALL GAME SCORE'),h('div',{className:'profile-overall'},p.overall,h('small',null,'/100')),h('h2',null,p.title),h(Radar,{profile:p}),h('p',{className:'notice'},'Game-defined title and equal-weight score, not a population ranking or personality assessment.')),h('div',{className:'profile-high-low'},h('article',null,h('span',null,'Highest game score'),h('strong',null,p.highest),h('p',null,top)),h('article',null,h('span',null,'Lowest game score'),h('strong',null,p.lowest),h('p',null,bottom))),h('section',{className:'profile-breakdown'},h('h2',null,'Your score breakdown'),...p.rows.map((x,i)=>h('div',{className:'profile-ability',key:x.id},h('div',null,h('span',null,x.label),h('strong',null,x.score+'/100')),h('div',{className:'profile-track'},h('i',{style:{width:x.score+'%',background:x.color}})),!shared&&bests[i]&&h('small',null,bests[i].display))),h('p',{className:'notice'},'The tests use different scoring rules; higher or lower scores reflect performance within each game, not a comparison of biological abilities.')),h('button',{className:'btn',onClick:()=>onGo(shared?'home':'dashboard')},shared?'Create your own profile':'Back to dashboard')),h(Sharing,{profile:p,shared:!!shared})));
 }
