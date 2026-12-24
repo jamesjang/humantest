@@ -1,8 +1,8 @@
-See SETUP.md for v2.0 accounts. Earlier version notes below describe guest mode.
+See SETUP.md for v2.2 accounts and optional AdSense setup. Earlier version notes below describe guest mode.
 
 # HumanTest Labs
 
-A responsive React 18 / Vite website for seven recreational human performance challenges. No backend, account, or API key required.
+A responsive React 18 / Vite website for six recreational human performance challenges. No backend, account, or API key required.
 
 ## Run locally
 
@@ -37,17 +37,16 @@ All interactive views are React components. The source uses `React.createElement
 |---|---|---|
 | Color Vision | 15 rounds; grids 3×3 through 7×7, shrinking hue offsets | Correct / 15 |
 | Hearing Age | 14 pitches from 1 to 20 kHz; selectable audio channels | Consecutive audible levels / 14 |
-| Sound Sensitivity | 8 levels, −24 to −66 dBFS at 1 kHz; selectable audio channels | Consecutive audible levels / 8 |
 | Reaction Time | Five valid reaction attempts; false starts retried | Clamp(100 − (median ms − 150)/5) |
 | Visual Memory | Ten patterns; 3 to 12 highlighted tiles | Perfect rounds / 10 |
 | Time Perception | Five targets: 3, 5, 7, 10 and 12 seconds | Clamp(100 × (1 − mean relative absolute error)) |
 | Peripheral Vision | 12 rounds, 2–5 simultaneous dots across 16 positions; 650–180 ms | Clamp(100 × (correct dots − false selections) / 42) |
 
-Percentages above are scaled to 0–100 and rounded. The dashboard overall score averages the seven best game scores only after every test is complete. It is not a statistical population benchmark. Up to 500 attempts are retained in localStorage; audio-channel results are recorded but the overall best for a test can come from any channel. There is no cross-device synchronization or leaderboard.
+Percentages above are scaled to 0–100 and rounded. The dashboard overall score averages the six best game scores only after every test is complete. It is not a statistical population benchmark. Up to 500 attempts are retained in localStorage; audio-channel results are recorded but the overall best for a test can come from any channel. There is no cross-device synchronization or leaderboard.
 
 ## New in v1.1: personalized lab notes
 
-Every results page includes a game-defined performance band, raw-measurement interpretation, a science fact, tailored next step, practical advice, limits and expandable source links. These bands are not population norms. Tested all seven result types with high, medium and low sample inputs at mobile viewport width, and completed a full 15-round color game to verify results integration.
+Every results page includes a game-defined performance band, raw-measurement interpretation, a science fact, tailored next step, practical advice, limits and expandable source links. These bands are not population norms. Tested all six result types with high, medium and low sample inputs at mobile viewport width, and completed a full 15-round color game to verify results integration.
 
 ## New in v1.2: multi-dot peripheral challenge
 
@@ -55,7 +54,7 @@ Every results page includes a game-defined performance band, raw-measurement int
 
 ## Safety and interpretation
 
-Color Vision measures shade discrimination, not clinical color blindness. Hearing Age reports the highest consecutive detected pitch without assigning a numerical biological age; hearing depends on hardware and other factors. Sound Sensitivity uses digital signal levels (dBFS), not calibrated sound pressure or clinical hearing thresholds. Do not increase headphone volume to chase quiet/high-frequency tones. Peripheral Vision does not measure visual fields or enforce fixation. Use these games recreationally, not to make health decisions.
+Color Vision measures shade discrimination, not clinical color blindness. Hearing Age reports the highest consecutive detected pitch without assigning a numerical biological age; hearing depends on hardware and other factors. Do not increase headphone volume to chase quiet/high-frequency tones. Peripheral Vision does not measure visual fields or enforce fixation. Use these games recreationally, not to make health decisions.
 
 ## Verification notes
 
@@ -71,7 +70,7 @@ Before launch verify npm install/build, all direct URLs and browser back/forward
 
 ## v1.4: Human Profile and sharing
 
-After completing seven current tests, visit /human-profile/ via the dashboard or navigation. The profile uses equal-weight personal best game scores, a playful title, a seven-axis radar chart, and highest/lowest game scores. Save the exported PNG (1080×1350 feed or 1080×1920 story), use Web Share on supported devices or copy a read-only link. A versioned URL fragment contains only seven integer game scores; links are unverified, revocable only by not sharing them further, and not clinical assessments. Other people's scores are not saved to your personal history. Profile and dashboard are noindex.
+After completing six current tests, visit /human-profile/ via the dashboard or navigation. The profile uses equal-weight personal best game scores, a playful title, a six-axis radar chart, and highest/lowest game scores. Save the exported PNG (1080×1350 feed or 1080×1920 story), use Web Share on supported devices or copy a read-only link. A versioned URL fragment contains only six integer game scores; links are unverified, revocable only by not sharing them further, and not clinical assessments. Other people's scores are not saved to your personal history. Profile and dashboard are noindex.
 
 ## Vercel deployment
 
@@ -83,6 +82,6 @@ The Pressable adapter is not included in this Vercel release.
 
 Each completed test offers Share result, Copy link, and a 1080×1350 PNG scorecard. The dashboard also exposes Share for recent attempts using current scoring. Opening /shared-result/#v1.… displays a read-only score snapshot and a challenge link to the matching test; it never adds the shared result to the recipient's history. The link encodes only the game identity, score, main measurement and (where applicable) channel or false selection count. Links are not authenticated; they can be copied or edited by anyone and should not be treated as verified results. No server or account is required. Social platforms may display a generic HumanTest link preview rather than the individual score; share the PNG for an image containing the score.
 
-Hearing Age now starts its tone sequence with a single user gesture. Tap "I can hear it" during the tone or within three seconds after it ends; the next pitch plays automatically. Two missed responses at the same pitch end the run, scoring the consecutive confirmed pitches out of 14. Later pitches are marked not tested. Pausing, hiding the page or an audio interruption cancels the current tone and response timer; the user must resume. A missed response is not proof of inaudibility, and the game does not estimate biological hearing age. Sound Sensitivity retains its existing manual controls.
+Hearing Age now starts its tone sequence with a single user gesture. Tap "I can hear it" during the tone or within three seconds after it ends; the next pitch plays automatically. Two missed responses at the same pitch end the run, scoring the consecutive confirmed pitches out of 14. Later pitches are marked not tested. Pausing, hiding the page or an audio interruption cancels the current tone and response timer; the user must resume. A missed response is not proof of inaudibility, and the game does not estimate biological hearing age. 
 
 The v1.5 production build uses React 18 and Vite and includes the prerendered, noindex shared-result route. Existing test URLs, local score storage and Human Profile links remain compatible.

@@ -21,3 +21,11 @@ for(const [route,p] of Object.entries(pages)){
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.values(pages).filter(p=>!testMode&&!p.noindex).map(p=>`  <url><loc>${esc(new URL(p.path,origin).href)}</loc></url>`).join('\n')+'\n</urlset>\n');
 await writeFile('dist/robots.txt',`User-agent: *\nAllow: /\n`+(testMode?'':`Sitemap: ${origin}/sitemap.xml\n`));
 console.log('Prerendered '+Object.keys(pages).length+' pages for '+origin);
+
+const publisher=process.env.VITE_ADSENSE_CLIENT;
+if(publisher){
+ if(!/^ca-pub-\d{16}$/.test(publisher))throw Error('Invalid AdSense publisher ID');
+ await writeFile('dist/ads.txt','google.com, '+publisher.slice(3)+', DIRECT, f08c47fec0942fa0\n');
+ const home=await readFile('dist/index.html','utf8');
+ await writeFile('dist/index.html',home.replace('</head>','<meta name="google-adsense-account" content="'+publisher+'"></head>'));
+}

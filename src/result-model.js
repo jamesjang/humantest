@@ -1,10 +1,8 @@
 import {routePath} from './seo.js';
 export const FREQS=[1000,4000,6000,8000,10000,12000,13000,14000,15000,16000,17000,18000,19000,20000];
-export const LEVELS=[-24,-30,-36,-42,-48,-54,-60,-66];
 export const RESULT_TESTS={
  color:{name:'Color Vision',accent:'#82d9ba',label:'Correct shades'},
  hearing:{name:'Hearing Age',accent:'#a9b9ff',label:'Highest confirmed pitch'},
- sensitivity:{name:'Sound Sensitivity',accent:'#a9b9ff',label:'Quietest detected signal'},
  reaction:{name:'Reaction Time',accent:'#ffd18b',label:'Median reaction time'},
  memory:{name:'Visual Memory',accent:'#e1b1fa',label:'Perfect patterns'},
  time:{name:'Time Perception',accent:'#e1b1fa',label:'Timing accuracy'},
@@ -22,10 +20,10 @@ export function makeResultSnapshot(id,r){
  if(id==='reaction'&&int(v,0,999999)){display=v.toLocaleString('en-US')+' ms';expected=round(100-(v-150)/5);}
  if(id==='time'&&int(v,0,100)){display=v+'%';expected=v;}
  if(id==='peripheral'&&int(v,0,42)&&int(r.falseSelections,0,42)&&r.dotTotal===42){display=v+'/42 dots';detail=r.falseSelections+' false selections';extra=String(r.falseSelections);expected=round((v-r.falseSelections)/42*100);}
- if(id==='hearing'||id==='sensitivity'){
-  const levels=id==='hearing'?FREQS:LEVELS,idx=levels.indexOf(v);
+ if(id==='hearing'){
+  const levels=FREQS,idx=levels.indexOf(v);
   if((v===null||idx!==-1)&&Object.hasOwn(channels,r.group)){
-   display=v===null?'Not detected':v.toLocaleString('en-US')+' '+(id==='hearing'?'Hz':'dBFS');detail=channels[r.group];extra=r.group;expected=round((idx+1)/levels.length*100);
+   display=v===null?'Not detected':v.toLocaleString('en-US')+' '+'Hz';detail=channels[r.group];extra=r.group;expected=round((idx+1)/levels.length*100);
   }
  }
  if(display===undefined||expected!==score)return null;

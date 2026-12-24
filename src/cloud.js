@@ -9,12 +9,12 @@ if(typeof window!=='undefined'&&url?.startsWith('https://')&&key?.startsWith('sb
  try {cloud=createClient(url,key,{auth:{flowType:'pkce'}});} catch {console.warn('Check Supabase settings');}
 }
 export async function loadScores(uid){
- const {data,error}=await cloud.from('humantest_scores').select('attempt_id,played_at,snapshot').eq('user_id',uid).order('played_at',{ascending:false}).limit(500);
+ const {data,error}=await cloud.from('humantest_scores').select('attempt_id,played_at,snapshot').eq('user_id',uid).not('snapshot','like','v1.sensitivity.%').order('played_at',{ascending:false}).limit(500);
  if(error)throw error;
  return data.flatMap(row=>{
   const s=decodeResult(row.snapshot);
   if(!s)return [];
-  const extra=s.id==='peripheral'?{version:2,dotTotal:42,falseSelections:Number(s.extra)}:['hearing','sensitivity'].includes(s.id)?{group:s.extra}:{};
+  const extra=s.id==='peripheral'?{version:2,dotTotal:42,falseSelections:Number(s.extra)}:s.id==='hearing'?{group:s.extra}:{};
   return [{id:s.id,date:Date.parse(row.played_at),attempt:row.attempt_id,score:s.score,display:s.display,value:s.value,...extra}];
  });
 }
