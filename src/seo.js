@@ -9,6 +9,7 @@ export const pages={
  peripheral:{path:'/peripheral-vision-test/',title:'Peripheral Vision Test – Multi-Dot Visual Attention Game | HumanTest',description:'Keep looking at the center while two to five dots flash around it. Play 12 levels with 42 targets and see your detection accuracy and false selections.',measure:'Across 12 rounds, 42 dots appear at 16 possible locations. Flash duration decreases from 650 to 180 ms. Score = (correct locations − false selections) / 42 × 100, floored at zero.'},
  about:{path:'/about/',title:'About HumanTest – Test Methods, Scoring and Privacy',description:'Learn how HumanTest calculates scores, what the seven games measure, their limitations and how local result storage works.'},
  profile:{path:'/human-profile/',title:'Human Profile | HumanTest',description:'Unlock a seven-test recreational scorecard and share your profile.',noindex:true},
+ sharedResult:{path:'/shared-result/',title:'Shared Test Result | HumanTest',description:'View a player’s shared HumanTest game score and challenge yourself.',noindex:true},
  dashboard:{path:'/dashboard/',title:'Your Performance Dashboard | HumanTest',description:'Review your local HumanTest scores, personal bests and recent attempts.',noindex:true}
 };
 export const routePath=id=>pages[id]?.path||'/';

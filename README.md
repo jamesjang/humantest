@@ -1,3 +1,5 @@
+See SETUP.md for v2.0 accounts. Earlier version notes below describe guest mode.
+
 # HumanTest Labs
 
 A responsive React 18 / Vite website for seven recreational human performance challenges. No backend, account, or API key required.
@@ -18,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-Deploy the generated `dist/` directory to a static web host. Hash-based navigation avoids server-side route rewrites. HTTPS is recommended. Use a normal browser for audio playback (a user gesture starts each tone).
+Deploy the generated `dist/` directory to a static web host. Prerendered clean routes avoid catch-all server rewrites. HTTPS is recommended. Use a normal browser for audio playback; audio starts after a user gesture.
 
 ## Project structure
 
@@ -76,3 +78,11 @@ After completing seven current tests, visit /human-profile/ via the dashboard or
 Import a Git repository containing this source project into Vercel (Vite preset, npm ci, npm run build, dist). vercel.json sets these fields and trailingSlash:true; do not add a catch-all rewrite. Or extract the source project on a computer with Node and run npx vercel from its root. No backend or API key is necessary. Vercel test deployments are noindex until SITE_URL is configured explicitly for production. When you have connected an owned canonical HTTPS domain in Vercel, set SITE_URL to that origin in production environment variables and redeploy. Preview deployments remain noindex and do not publish sitemap entries. Vercel system environment variables supply the trial origin when exposed. The compiled static test package is intentionally noindex and must be rebuilt from source before a public SEO launch. The Hero/profile sharing uses the live browser origin.
 
 The Pressable adapter is not included in this Vercel release.
+
+## v1.5: Individual test sharing and automatic hearing progression
+
+Each completed test offers Share result, Copy link, and a 1080×1350 PNG scorecard. The dashboard also exposes Share for recent attempts using current scoring. Opening /shared-result/#v1.… displays a read-only score snapshot and a challenge link to the matching test; it never adds the shared result to the recipient's history. The link encodes only the game identity, score, main measurement and (where applicable) channel or false selection count. Links are not authenticated; they can be copied or edited by anyone and should not be treated as verified results. No server or account is required. Social platforms may display a generic HumanTest link preview rather than the individual score; share the PNG for an image containing the score.
+
+Hearing Age now starts its tone sequence with a single user gesture. Tap "I can hear it" during the tone or within three seconds after it ends; the next pitch plays automatically. Two missed responses at the same pitch end the run, scoring the consecutive confirmed pitches out of 14. Later pitches are marked not tested. Pausing, hiding the page or an audio interruption cancels the current tone and response timer; the user must resume. A missed response is not proof of inaudibility, and the game does not estimate biological hearing age. Sound Sensitivity retains its existing manual controls.
+
+The v1.5 production build uses React 18 and Vite and includes the prerendered, noindex shared-result route. Existing test URLs, local score storage and Human Profile links remain compatible.
