@@ -21,7 +21,7 @@ export async function loadScores(uid){
 export async function saveScore(uid,r){
  const s=makeResultSnapshot(r.id,r);
  if(!s)throw Error('Unsupported result');
- const {error}=await cloud.from('humantest_scores').insert({user_id:uid,attempt_id:r.attempt,played_at:new Date(r.date).toISOString(),snapshot:encodeResult(s)});
+ const {error}=await cloud.from('humantest_scores').insert({user_id:uid,attempt_id:r.attempt,played_at:new Date(r.date).toISOString(),snapshot:encodeResult(s),ranked_attempt:true});
  if(error&&error.code!=='23505')throw error;
 }
 

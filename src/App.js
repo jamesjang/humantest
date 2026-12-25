@@ -149,7 +149,7 @@ function HomeWelcome({uid,firstName,bests,done,overall,go,login,status}){
   h('div',{className:'eyebrow'},h('span',{className:'status-dot'}),uid?' YOUR HUMAN PROFILE':' HUMANTEST · 6 TESTS'),
   uid?h('h1',null,'Welcome back',firstName&&h('em',null,', '+firstName)):
     h('h1',null,'Test your skills.',h('br'),h('em',null,'Track your best.')),
-  !uid&&h('p',null,'Sign up or log in with Google to save scores across devices and share your Human Profile.'),
+  !uid&&h('p',null,'Sign up or log in with Google to save scores across devices and share your Human Profile. New signed-in scores rank publicly under a nickname.'),
   uid&&!best&&!status&&h('p',null,'Take your first test to start building your Human Profile.'),
   best&&h('div',{className:'progress-summary'},
     h('span',null,'Completed',h('strong',null,done.length+' / '+TESTS.length)),
@@ -230,7 +230,7 @@ class App extends Component {
  };
  account=()=>cloud&&h('div',{className:'profile-banner account-box'},
   h('div',null,h('strong',null,this.state.uid?this.state.email||'Signed in':'Save scores across devices'),
-  h('p',null,this.state.uid?'New score summaries sync privately.':'Sign in to sync scores and optionally move your guest results.')),
+  h('p',null,this.state.uid?'New score summaries sync to your account; best ranked scores appear publicly under a nickname.':'Sign in to sync scores and optionally move your guest results. New signed-in scores rank publicly under a nickname.')),
   h(Btn,{disabled:this.state.moving,onClick:this.state.uid?this.logout:this.login},this.state.uid?'Sign out':'Continue with Google'),
   this.state.uid&&this.state.batch&&h('section',{className:'guest-transfer'},
    h('strong',null,'Move '+this.state.batch.count+' guest '+(this.state.batch.count===1?'score':'scores')+' to this account?'),

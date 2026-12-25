@@ -37,16 +37,14 @@ export function Leaderboard({uid,tests,login,go}){
    h('p',null,test?(board==='reaction'?'Lower median times win ties.':'Your highest game score counts.'):'Complete all six tests to rank by your average personal best.'),
    error&&h('p',{role:'alert'},error),
    !cloud?h('p',null,'Rankings are unavailable on this deployment.'):!data?!error&&h('p',{role:'status'},'Loading rankings…'):
-   !data.total?h('div',{className:'board-empty'},h('strong',null,'No ranked players yet'),h('p',null,'Join the leaderboard and complete '+(test?'this test':'all six tests')+' to appear here.')):
+   !data.total?h('div',{className:'board-empty'},h('strong',null,'No ranked players yet'),h('p',null,'Sign in and complete '+(test?'this test':'all six tests')+' to appear here.')):
    h('table',null,h('thead',null,h('tr',null,...['Rank','Player',board==='reaction'?'Median':'Score'].map(x=>h('th',{key:x},x)))),
     h('tbody',null,...data.entries.map(x=>h('tr',{key:x.nickname,className:x.mine?'my-rank':''},h('td',null,'#'+x.place),h('td',null,x.nickname,x.mine?' (you)':''),h('td',null,board==='reaction'?x.ms+' ms':x.score+'/100'))))),
-   h('small',null,'Top 50 plus your rank. Based on each player’s latest 500 synced attempts, including imports. Scores are self-reported.')),
-  cloud&&h('form',{onSubmit:change,className:'board-body board-join'},
-   h('h2',null,member?'Playing as '+member:'Join the leaderboard'),
-   h('p',null,member?(mine?'You rank #'+mine.place+' here. ':'No qualifying score here yet. ')+'Leaving hides your rankings and keeps your private scores.':'Joining publishes your nickname and best scores across all boards, including future results. Your email and individual attempts stay private.'),
-   !uid?h('button',{type:'button',className:'btn',onClick:login},'Continue with Google'):data&&h(React.Fragment,null,
-    !member&&h('label',null,'Public nickname',h('input',{required:true,value:name,onChange:e=>setName(e.target.value),maxLength:20,pattern:'[A-Za-z0-9_]{3,20}',placeholder:'3–20 letters, numbers or _',autoComplete:'off'})),
-    h('button',{className:member?'btn secondary':'btn',disabled:busy},busy?'Saving…':member?'Leave leaderboard':'Join leaderboard'))),
+   h('small',null,'Top 50 plus your rank. Based on each player’s latest 500 synced attempts, that qualify for public ranking. Scores are self-reported.')),
+  cloud&&h('section',{className:'board-body'},
+   h('h2',null,member?'Playing as '+member:'Automatic rankings'),
+   h('p',null,uid?(mine?'You rank #'+mine.place+' here. ':'Complete a qualifying test to appear here. ')+'New signed-in results rank automatically under your public nickname.':'Sign in to automatically rank new results under a generated nickname. Your email and individual attempts stay private.'),
+   !uid&&h('button',{type:'button',className:'btn',onClick:login},'Continue with Google')),
   h('button',{className:'btn secondary',onClick:()=>go(test?.id||'home')},test?'Play '+test.name:'Explore tests'));
 }
 
@@ -66,7 +64,7 @@ export function HomeRanks({go}){
   !cloud||leaders===false?h('p',null,'Rankings are temporarily unavailable.'):
   !leaders?h('p',null,'Loading rankings…'):
   leaders.length?h('ol',null,...leaders.slice(0,3).map(x=>h('li',{key:x.nickname},h('b',null,'#'+x.place),h('strong',null,x.nickname),h('span',null,x.score,h('small',null,' / 100'))))):
-  h('div',{className:'first-place'},h('strong',null,'Claim the first spot'),h('p',null,'Complete all six tests and join with a nickname to appear here.')),
+  h('div',{className:'first-place'},h('strong',null,'Claim the first spot'),h('p',null,'Sign in and complete all six tests to appear here automatically.')),
   leaders&&leaders.some(x=>x.mine)&&h('p',null,'Your overall rank · #'+leaders.find(x=>x.mine).place),
   h('a',{href:'/leaderboard/',onClick:e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();go('leaderboard');}},'View full leaderboard →'));
 }
