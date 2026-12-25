@@ -26,7 +26,9 @@ await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<url
 await writeFile('dist/robots.txt',`User-agent: *\nAllow: /\n`+(testMode?'':`Sitemap: ${origin}/sitemap.xml\n`));
 console.log('Prerendered '+Object.keys(pages).length+' pages for '+origin);
 
-const publisher=process.env.VITE_ADSENSE_CLIENT;
+// Public verification only. Serving ads requires a separate slot and enable flag.
+const publisher=process.env.VITE_ADSENSE_CLIENT ||
+ (!testMode && origin==='https://www.humantest.io' ? 'ca-pub-1834492975069076' : '');
 if(publisher){
  if(!/^ca-pub-\d{16}$/.test(publisher))throw Error('Invalid AdSense publisher ID');
  await writeFile('dist/ads.txt','google.com, '+publisher.slice(3)+', DIRECT, f08c47fec0942fa0\n');
