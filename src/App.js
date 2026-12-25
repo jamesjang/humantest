@@ -148,7 +148,7 @@ function HomeWelcome({uid,firstName,bests,done,overall,go,login,status}){
  return h('div',{className:'hero-copy welcome'},
   h('div',{className:'eyebrow'},h('span',{className:'status-dot'}),uid?' YOUR HUMAN PROFILE':' HUMANTEST · 6 TESTS'),
   uid?h('h1',null,'Welcome back',firstName&&h('em',null,', '+firstName)):
-    h('h1',null,'Test your skills.',h('br'),h('em',null,'Track your best.')),
+    h('h1',null,'How human',h('br'),h('em',null,'are you?')),
   !uid&&h('p',null,'Sign up or log in with Google to save scores across devices and share your Human Profile. New signed-in scores rank publicly under a nickname.'),
   uid&&!best&&!status&&h('p',null,'Take your first test to start building your Human Profile.'),
   best&&h('div',{className:'progress-summary'},
