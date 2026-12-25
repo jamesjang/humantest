@@ -7,7 +7,128 @@ import {ProfilePage} from './Profile.js';
 import {ResultSharing,SharedResultPage} from './ResultShare.js';
 import {FREQS,makeResultSnapshot,resultLink} from './result-model.js';
 import {pages,routePath,routeForPath,updateMetadata} from './seo.js';
-const h = React.createElement;
+const dictionary=Object.fromEntries(`Tests|테스트
+Dashboard|대시보드
+Profile|프로필
+Leaderboard|순위표
+About|소개
+How human|당신의 능력은
+are you?|어느 정도일까요?
+Welcome back|다시 오셨군요
+THE TESTS|테스트
+Discover your abilities|나의 능력을 알아보세요
+06 challenges|6가지 도전
+Color Vision|색각
+Hearing Age|청력
+Reaction Time|반응 속도
+Visual Memory|시각 기억력
+Time Perception|시간 감각
+Peripheral Vision|주변 시야
+VISION|시각
+HEARING|청각
+REFLEX|반사 신경
+COGNITION|인지
+Find the one shade that doesn’t belong. Can you reach level 15?|다른 색상의 타일을 찾아보세요. 15단계까지 도전할 수 있나요?
+Discover the highest pitch you can hear, from 1 to 20 kHz.|1~20kHz 중 들을 수 있는 가장 높은 주파수를 확인하세요.
+Tap as quickly as possible when the signal turns green.|신호가 초록색으로 바뀌면 최대한 빠르게 누르세요.
+Memorize the highlighted squares and recreate the pattern.|빛나는 타일을 기억하고 같은 패턴을 만들어 보세요.
+Feel the passage of time without looking at a clock.|시계를 보지 않고 시간의 흐름을 느껴 보세요.
+Track multiple brief flashes while keeping your eyes centered.|중앙을 응시하며 순간적으로 나타나는 점들을 찾아보세요.
+Continue with Google|Google로 로그인
+Sign out|로그아웃
+Play as guest|게스트로 시작
+Continue testing|테스트 계속하기
+Start testing|테스트 시작
+Your dashboard|나의 대시보드
+Completed|완료
+Strongest test|가장 뛰어난 능력
+Best score|최고 점수
+Overall|종합
+Make it personal.|나만의 기록을 만들어 보세요.
+Sign up or log in with Google to save scores across devices and share your Human Profile. New signed-in scores rank publicly under a nickname.|Google로 로그인하여 여러 기기에서 기록을 저장하고 프로필을 공유하세요. 로그인 후 새 기록의 최고 점수는 닉네임으로 공개됩니다.
+Ready to begin?|준비되셨나요?
+Start test |테스트 시작 
+Correct|정답
+Missed|오답
+Accuracy|정확도
+Elapsed time|소요 시간
+Find the different shade|다른 색상을 찾으세요
+Choose one tile.|타일 하나를 선택하세요.
+Both ears|양쪽 귀
+Left ear|왼쪽 귀
+Right ear|오른쪽 귀
+Choose a channel|측정할 귀 선택
+Use headphones in a quiet room. Start at low, comfortable volume; do not turn it up to chase faint or high pitches. Stop if uncomfortable.|조용한 곳에서 헤드폰을 사용하세요. 낮고 편안한 음량으로 시작하고 희미하거나 높은 소리를 듣기 위해 음량을 높이지 마세요. 불편하면 중단하세요.
+Test paused|일시 정지
+Can you hear the tone?|소리가 들리나요?
+Resume test|테스트 재개
+I can hear it|들려요
+I can’t hear it|안 들려요
+Pause|일시 정지
+Wait for green|초록색을 기다리세요
+Do not tap yet.|아직 누르지 마세요.
+TAP NOW|지금 누르세요!
+Too soon!|너무 빨라요!
+Tap to retry.|눌러서 다시 시도하세요.
+Tap to continue.|눌러서 계속하세요.
+Memorize the pattern|패턴을 기억하세요
+Recreate the pattern|패턴을 재현하세요
+Perfect!|완벽해요!
+Pattern missed|패턴이 일치하지 않습니다
+Remember the bright tiles.|빛나는 타일을 기억하세요.
+Tap the tiles you remember.|기억한 타일을 누르세요.
+Feel the time|시간을 느껴 보세요
+Your estimate|예상 시간
+Estimate the interval|시간 간격을 맞혀 보세요
+Target interval|목표 시간
+Start timer|타이머 시작
+Stop timer|타이머 정지
+See results|결과 보기
+Next interval|다음 단계
+Select all the dots you saw|보았던 점을 모두 선택하세요
+Round complete|라운드 완료
+Look at the center cross|중앙 십자 표시를 응시하세요
+Keep looking at +.|계속 + 표시를 응시하세요.
+Submit selections|선택 제출
+Did not see any|아무것도 보이지 않았어요
+TEST COMPLETE|테스트 완료
+GAME SCORE / 100|게임 점수 / 100
+Try again|다시 시도
+All tests|모든 테스트
+ All tests| 모든 테스트
+YOUR LAB|나의 기록
+Your Human Profile|나의 휴먼 프로필
+View profile|프로필 보기
+OVERALL GAME SCORE|종합 게임 점수
+TESTS COMPLETED|완료한 테스트
+TOTAL ATTEMPTS|전체 시도
+Personal bests|개인 최고 기록
+Recent attempts|최근 기록
+Not tested yet|아직 측정하지 않음
+Share|공유
+Cancel|취소
+Clear results|기록 삭제
+Delete cloud scores|클라우드 기록 삭제
+Reset local results|기기 기록 초기화
+Save scores across devices|여러 기기에서 기록 저장
+Move my scores|내 기록 옮기기
+Keep on device|기기에 유지
+Loading saved scores…|저장된 기록 불러오는 중…
+Your scores are saved locally on this browser.|기록은 현재 브라우저에 저장됩니다.
+About HumanTest|HumanTest 소개
+Explore tests|테스트 둘러보기
+How your score is calculated|점수 계산 방식
+The science and limitations|과학적 배경과 한계
+Scientific references|과학적 참고 자료
+Try another test|다른 테스트 도전
+Understand your result|결과 이해하기
+Did you know?|알고 계셨나요?
+What to do next|다음 단계`.split('\n').map(x=>x.split('|')));
+function language(){if(typeof window==='undefined')return 'en';try{const v=localStorage.getItem('ht.language.v1');if(v==='en'||v==='ko')return v;}catch{}return /^ko(?:-|$)/i.test(navigator.language||'')?'ko':'en';}
+function setLanguage(v){if(v!=='en'&&v!=='ko')return;try{localStorage.setItem('ht.language.v1',v);}catch{}location.reload();}
+function tr(x){if(typeof x!=='string'||language()!=='ko')return x;if(Object.hasOwn(dictionary,x))return dictionary[x];if(x.endsWith(' Test')&&Object.hasOwn(dictionary,x.slice(0,-5)))return dictionary[x.slice(0,-5)]+' 테스트';return x;}
+const h=(type,props,...children)=>React.createElement(type,props,...children.map(tr));
+if(typeof document!=='undefined')document.documentElement.lang=language();
 const { Component } = React;
 const Fragment = React.Fragment || (({children}) => children);
 const clamp = (n, a=0, b=100) => Math.min(b, Math.max(a,n));
@@ -262,7 +383,7 @@ class App extends Component {
   }
   try{localStorage.removeItem(STORAGE);this.setState({history:[],confirmReset:false,storageError:false});}catch{this.setState({storageError:true,confirmReset:false});}
  };
- render(){const {route,history,result,session,storageError,confirmReset,sharedToken}=this.state;const bests=TESTS.map(t=>bestFor(history,t.id));const done=bests.filter(Boolean);const overall=done.length===TESTS.length?Math.round(average(done.map(x=>x.score))):null;const test=TESTS.find(t=>t.id===route);const Game=test&&GAMES[test.id];return h('div',{className:'app'},h('header',{className:'site-header'},h('div',{className:'header-inner'},h('a',{href:routePath('home'),className:'brand',onClick:e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();this.go('home');}},h('span',{className:'brand-mark'},h(Icon,{name:'logo',size:23})),h('span',null,'Human',h('b',null,'Test'),h('small',null,'LABS'))),h('nav',{'aria-label':'Main navigation'},...['home','dashboard','profile','leaderboard','about'].map((r,i)=>h('a',{key:r,href:routePath(r),className:route===r?'active':'',onClick:e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();this.go(r);}},['Tests','Dashboard','Profile','Leaderboard','About'][i]))))),h('main',{className:'main'},this.state.status&&h('p',{role:'status',className:'notice'},this.state.status),storageError&&h('div',{className:'error-banner'},'Browser storage is unavailable. New results may not persist.'),route==='home'?h(Fragment,null,h('section',{className:'hero'},h(HomeWelcome,{...this.state,bests,done,overall,go:this.go,login:this.login}),h(HomeRanks,{key:this.state.uid||'guest',go:this.go})),h('section',{className:'section-head'},h('div',null,h('span',{className:'eyebrow'},'THE TESTS'),h('h2',null,'Discover your abilities')),h('span',{className:'muted'},'06 challenges')),h('div',{className:'test-grid'},...TESTS.map((t,i)=>h(TestCard,{key:t.id,test:t,best:bests[i],onOpen:()=>this.go(t.id)}))),h(AdSlot,{placement:'home'}),h('div',{className:'bottom-banner'},h(Icon,{name:'chart',size:28}),h('div',null,h('strong',null,'Make it personal.'),h('p',null,`${done.length} of 6 tests completed. Track your progress over time.`)),h(Btn,{secondary:true,onClick:()=>this.go('dashboard')},'Dashboard ',h(Icon,{name:'arrow',size:16})))):route==='sharedResult'?h(SharedResultPage,{token:sharedToken,onGo:this.go}):route==='profile'?h(ProfilePage,{bests,onGo:this.go,sharedToken}):route==='leaderboard'?h(Leaderboard,{key:this.state.uid||'guest',uid:this.state.uid,tests:TESTS,login:this.login,go:this.go}):route==='dashboard'?h(Fragment,null,h('section',{className:'page-heading'},h('span',{className:'eyebrow'},'YOUR LAB'),h('h1',null,'Dashboard'),h('p',null,this.state.uid?'Showing up to 500 recent synced attempts.':'Your scores are saved locally on this browser.')),this.account(),h('div',{className:'profile-banner'},h('div',null,h('h2',null,'Your Human Profile'),h('p',null,done.length===6?'Your personal six-test scorecard is ready to share.':done.length+'/6 tests completed · Unlock your shareable scorecard.')),h(Btn,{onClick:()=>this.go('profile')},'View profile')),h('div',{className:'dashboard-metrics'},h('div',{className:'metric'},h('span',null,'OVERALL GAME SCORE'),h('strong',null,overall===null?'—':overall),h('small',null,overall===null?'Complete all six tests to unlock':'Average of six personal bests')),h('div',{className:'metric'},h('span',null,'TESTS COMPLETED'),h('strong',null,`${done.length}/6`),h('small',null,'Unique challenges')),h('div',{className:'metric'},h('span',null,'TOTAL ATTEMPTS'),h('strong',null,history.length),h('small',null,'Saved recent results (up to 500)'))),h('h2',null,'Personal bests'),h('div',{className:'dashboard-list'},...TESTS.map((t,i)=>h('button',{type:'button',className:'dashboard-row',key:t.id,onClick:()=>this.go(t.id)},h('span',{className:'test-icon',style:{color:t.accent}},h(Icon,{name:t.icon})),h('span',{className:'dash-name'},h('strong',null,t.name),h('small',null,bests[i]?bests[i].display:'Not tested yet')),h('span',{className:'mini-bar'},h('span',{style:{width:`${bests[i]?.score||0}%`,background:t.accent}})),h('b',null,bests[i]?`${bests[i].score}/100`:'—'),h(Icon,{name:'arrow',size:17})))),h('h2',null,'Recent attempts'),history.length?h('div',{className:'history'},...history.slice(0,20).map((r,i)=>h('div',{key:i,className:'history-row'},h('span',null,TESTS.find(t=>t.id===r.id).name,r.group?` · ${r.group}`:''),h('span',null,r.display),h('span',null,new Date(r.date).toLocaleDateString()),makeResultSnapshot(r.id,r)&&h('button',{type:'button',className:'history-share',onClick:()=>this.shareAttempt(r),'aria-label':'Share '+TESTS.find(t=>t.id===r.id).name+' result'},'Share')))):h('p',null,'No results yet. Complete a test to begin.'),history.length>0&&!this.state.moving&&h('div',{className:'reset'},confirmReset?h(Fragment,null,h('span',null,this.state.uid?'Permanently delete all cloud scores for this account on every device?':'Permanently clear guest scores on this device?'),h(Btn,{secondary:true,onClick:()=>this.setState({confirmReset:false})},'Cancel'),h(Btn,{onClick:this.reset},'Clear results')):h(Btn,{secondary:true,onClick:()=>this.setState({confirmReset:true})},this.state.uid?'Delete cloud scores':'Reset local results'))):route==='about'?h('section',{className:'about page-heading'},h('span',{className:'eyebrow'},'THE PROJECT'),h('h1',null,'About HumanTest'),h('p',null,'HumanTest is a collection of recreational sensory and cognitive challenges. It is designed to help you explore personal performance, not to diagnose or measure health clinically.'),h('h2',null,'How scores work'),h('p',null,'Each challenge produces a raw result and a 0–100 game score. Color and memory use percent correct. Peripheral vision uses (correct dots − false selections) / 42 × 100, floored at zero. Older single-dot peripheral results remain in history but do not count toward current personal bests. The hearing score uses the consecutive detected levels divided by total levels. Reaction uses 100 − (median milliseconds − 150)/5, clamped to 0–100. Time perception uses 100 × (1 − mean relative absolute error), clamped to 0–100. The overall score is the average of all six best scores, available after completing every test.'),h('h2',null,'Limits and privacy'),h('p',null,'If you allow analytics, Google Analytics uses cookies to measure visits, referral sources, which tests you finish, and Google sign-ups and logins. We exclude scores, account details and shared result codes from analytics events. Change your choice above the footer.'),h('p',null,'These scores are not population percentiles. Results depend on your hardware, settings, environment, and practice. The hearing challenge does not establish biological hearing age. The color challenge does not diagnose color blindness. Peripheral vision does not measure a medical visual field.'),h('p',null,'Guests keep up to 500 attempts in this browser. Optional Google accounts store score summaries, channel or false selections and timestamps in Supabase. The dashboard shows the latest 500. Older cloud scores remain until deleted. You can move eligible guest score summaries into your account from the dashboard. Personal bests are computed from those retained attempts, including different audio channels.'),h(Btn,{onClick:()=>this.go('home')},'Explore tests')):test?h(Fragment,null,h('button',{className:'back-link',type:'button',onClick:()=>this.go('home')},h(Icon,{name:'back',size:17}),' All tests'),h('section',{className:'test-heading'},h('span',{className:'test-icon',style:{color:test.accent}},h(Icon,{name:test.icon,size:30})),h('div',null,h('div',{className:'eyebrow'},test.tag),h('h1',null,test.name+' Test'),h('p',null,test.description))),h('section',{className:'test-panel',style:{'--accent':test.accent}},result?h(Result,{test,result,account:this.state.uid?null:this.account(),profileUnlocked:done.length===6,onProfile:()=>this.go('profile'),onRetry:()=>this.setState(s=>({result:null,session:s.session+1})),onHome:()=>this.go('home')}):h(Game,{key:`${test.id}-${session}`,test,onFinish:this.save})),h('div',{className:'under-panel'},h('span',null,'Personal best: ',h('strong',null,bestFor(history,test.id)?.display||'—')),h('span',null,'Recreational benchmark · Not a medical test')),h(TestGuide,{test})):null),h(AnalyticsChoice,{route}),h('footer',{className:'footer'},h('span',null,'HumanTest © ',new Date().getFullYear()),h('span',null,'Built for the curious. · v2.3')));}
+ render(){const {route,history,result,session,storageError,confirmReset,sharedToken}=this.state;const bests=TESTS.map(t=>bestFor(history,t.id));const done=bests.filter(Boolean);const overall=done.length===TESTS.length?Math.round(average(done.map(x=>x.score))):null;const test=TESTS.find(t=>t.id===route);const Game=test&&GAMES[test.id];return h('div',{className:'app'},h('header',{className:'site-header'},h('div',{className:'header-inner'},h('a',{href:routePath('home'),className:'brand',onClick:e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();this.go('home');}},h('span',{className:'brand-mark'},h(Icon,{name:'logo',size:23})),h('span',null,'Human',h('b',null,'Test'),h('small',null,'LABS'))),h('nav',{'aria-label':'Main navigation'},...['home','dashboard','profile','leaderboard','about'].map((r,i)=>h('a',{key:r,href:routePath(r),className:route===r?'active':'',onClick:e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();this.go(r);}},['Tests','Dashboard','Profile','Leaderboard','About'][i]))),h('select',{className:'language-select','aria-label':'Language / 언어',value:language(),onChange:e=>setLanguage(e.target.value)},h('option',{value:'en'},'English'),h('option',{value:'ko'},'한국어')))),h('main',{className:'main'},this.state.status&&h('p',{role:'status',className:'notice'},this.state.status),storageError&&h('div',{className:'error-banner'},'Browser storage is unavailable. New results may not persist.'),route==='home'?h(Fragment,null,h('section',{className:'hero'},h(HomeWelcome,{...this.state,bests,done,overall,go:this.go,login:this.login}),h(HomeRanks,{key:this.state.uid||'guest',go:this.go})),h('section',{className:'section-head'},h('div',null,h('span',{className:'eyebrow'},'THE TESTS'),h('h2',null,'Discover your abilities')),h('span',{className:'muted'},'06 challenges')),h('div',{className:'test-grid'},...TESTS.map((t,i)=>h(TestCard,{key:t.id,test:t,best:bests[i],onOpen:()=>this.go(t.id)}))),h(AdSlot,{placement:'home'}),h('div',{className:'bottom-banner'},h(Icon,{name:'chart',size:28}),h('div',null,h('strong',null,'Make it personal.'),h('p',null,`${done.length} of 6 tests completed. Track your progress over time.`)),h(Btn,{secondary:true,onClick:()=>this.go('dashboard')},'Dashboard ',h(Icon,{name:'arrow',size:16})))):route==='sharedResult'?h(SharedResultPage,{token:sharedToken,onGo:this.go}):route==='profile'?h(ProfilePage,{bests,onGo:this.go,sharedToken}):route==='leaderboard'?h(Leaderboard,{key:this.state.uid||'guest',uid:this.state.uid,tests:TESTS,login:this.login,go:this.go}):route==='dashboard'?h(Fragment,null,h('section',{className:'page-heading'},h('span',{className:'eyebrow'},'YOUR LAB'),h('h1',null,'Dashboard'),h('p',null,this.state.uid?'Showing up to 500 recent synced attempts.':'Your scores are saved locally on this browser.')),this.account(),h('div',{className:'profile-banner'},h('div',null,h('h2',null,'Your Human Profile'),h('p',null,done.length===6?'Your personal six-test scorecard is ready to share.':done.length+'/6 tests completed · Unlock your shareable scorecard.')),h(Btn,{onClick:()=>this.go('profile')},'View profile')),h('div',{className:'dashboard-metrics'},h('div',{className:'metric'},h('span',null,'OVERALL GAME SCORE'),h('strong',null,overall===null?'—':overall),h('small',null,overall===null?'Complete all six tests to unlock':'Average of six personal bests')),h('div',{className:'metric'},h('span',null,'TESTS COMPLETED'),h('strong',null,`${done.length}/6`),h('small',null,'Unique challenges')),h('div',{className:'metric'},h('span',null,'TOTAL ATTEMPTS'),h('strong',null,history.length),h('small',null,'Saved recent results (up to 500)'))),h('h2',null,'Personal bests'),h('div',{className:'dashboard-list'},...TESTS.map((t,i)=>h('button',{type:'button',className:'dashboard-row',key:t.id,onClick:()=>this.go(t.id)},h('span',{className:'test-icon',style:{color:t.accent}},h(Icon,{name:t.icon})),h('span',{className:'dash-name'},h('strong',null,t.name),h('small',null,bests[i]?bests[i].display:'Not tested yet')),h('span',{className:'mini-bar'},h('span',{style:{width:`${bests[i]?.score||0}%`,background:t.accent}})),h('b',null,bests[i]?`${bests[i].score}/100`:'—'),h(Icon,{name:'arrow',size:17})))),h('h2',null,'Recent attempts'),history.length?h('div',{className:'history'},...history.slice(0,20).map((r,i)=>h('div',{key:i,className:'history-row'},h('span',null,TESTS.find(t=>t.id===r.id).name,r.group?` · ${r.group}`:''),h('span',null,r.display),h('span',null,new Date(r.date).toLocaleDateString()),makeResultSnapshot(r.id,r)&&h('button',{type:'button',className:'history-share',onClick:()=>this.shareAttempt(r),'aria-label':'Share '+TESTS.find(t=>t.id===r.id).name+' result'},'Share')))):h('p',null,'No results yet. Complete a test to begin.'),history.length>0&&!this.state.moving&&h('div',{className:'reset'},confirmReset?h(Fragment,null,h('span',null,this.state.uid?'Permanently delete all cloud scores for this account on every device?':'Permanently clear guest scores on this device?'),h(Btn,{secondary:true,onClick:()=>this.setState({confirmReset:false})},'Cancel'),h(Btn,{onClick:this.reset},'Clear results')):h(Btn,{secondary:true,onClick:()=>this.setState({confirmReset:true})},this.state.uid?'Delete cloud scores':'Reset local results'))):route==='about'?h('section',{className:'about page-heading'},h('span',{className:'eyebrow'},'THE PROJECT'),h('h1',null,'About HumanTest'),h('p',null,'HumanTest is a collection of recreational sensory and cognitive challenges. It is designed to help you explore personal performance, not to diagnose or measure health clinically.'),h('h2',null,'How scores work'),h('p',null,'Each challenge produces a raw result and a 0–100 game score. Color and memory use percent correct. Peripheral vision uses (correct dots − false selections) / 42 × 100, floored at zero. Older single-dot peripheral results remain in history but do not count toward current personal bests. The hearing score uses the consecutive detected levels divided by total levels. Reaction uses 100 − (median milliseconds − 150)/5, clamped to 0–100. Time perception uses 100 × (1 − mean relative absolute error), clamped to 0–100. The overall score is the average of all six best scores, available after completing every test.'),h('h2',null,'Limits and privacy'),h('p',null,'If you allow analytics, Google Analytics uses cookies to measure visits, referral sources, which tests you finish, and Google sign-ups and logins. We exclude scores, account details and shared result codes from analytics events. Change your choice above the footer.'),h('p',null,'These scores are not population percentiles. Results depend on your hardware, settings, environment, and practice. The hearing challenge does not establish biological hearing age. The color challenge does not diagnose color blindness. Peripheral vision does not measure a medical visual field.'),h('p',null,'Guests keep up to 500 attempts in this browser. Optional Google accounts store score summaries, channel or false selections and timestamps in Supabase. The dashboard shows the latest 500. Older cloud scores remain until deleted. You can move eligible guest score summaries into your account from the dashboard. Personal bests are computed from those retained attempts, including different audio channels.'),h(Btn,{onClick:()=>this.go('home')},'Explore tests')):test?h(Fragment,null,h('button',{className:'back-link',type:'button',onClick:()=>this.go('home')},h(Icon,{name:'back',size:17}),' All tests'),h('section',{className:'test-heading'},h('span',{className:'test-icon',style:{color:test.accent}},h(Icon,{name:test.icon,size:30})),h('div',null,h('div',{className:'eyebrow'},test.tag),h('h1',null,test.name+' Test'),h('p',null,test.description))),h('section',{className:'test-panel',style:{'--accent':test.accent}},result?h(Result,{test,result,account:this.state.uid?null:this.account(),profileUnlocked:done.length===6,onProfile:()=>this.go('profile'),onRetry:()=>this.setState(s=>({result:null,session:s.session+1})),onHome:()=>this.go('home')}):h(Game,{key:`${test.id}-${session}`,test,onFinish:this.save})),h('div',{className:'under-panel'},h('span',null,'Personal best: ',h('strong',null,bestFor(history,test.id)?.display||'—')),h('span',null,'Recreational benchmark · Not a medical test')),h(TestGuide,{test})):null),h(AnalyticsChoice,{route}),h('footer',{className:'footer'},h('span',null,'HumanTest © ',new Date().getFullYear()),h('span',null,'Built for the curious. · v2.3')));}
 }
 function TestGuide({test}){const x=INSIGHT_CONTENT[test.id];return h('section',{className:'test-guide'},h('h2',null,'How the '+test.name.toLowerCase()+' test works'),h('p',null,test.rules),h('h3',null,'How your score is calculated'),h('p',null,pages[test.id].measure),h('h3',null,'The science and limitations'),h('p',null,x.fact),h('p',null,x.limit),h('h3',null,'Tips for a consistent result'),h('ul',null,...x.tips.map(t=>h('li',{key:t},t))),h('h3',null,'Scientific references'),h('ul',null,...x.sources.map(([label,url])=>h('li',{key:url},h('a',{href:url},label)))),h('h3',null,'Try another test'),h('ul',{className:'related-tests'},...TESTS.filter(t=>t.id!==test.id).map(t=>h('li',{key:t.id},h('a',{href:routePath(t.id)},t.name+' Test')))));}
 export { App };
